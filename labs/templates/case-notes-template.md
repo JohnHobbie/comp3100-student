@@ -16,8 +16,8 @@ and never did.
 
 | Week | What I found | Where/how | What I think it means |
 |---|---|---|---|
-| 1 |  |  |  |
-| 2 |  |  |  |
+| 1 | An Exhibition countdown notice, a Civic Pensions Board notice with a handwritten note, and an unstamped punch-card fragment with 12 rows. | I used cat ~/enginehouse/inbox/noticeboard.txt, cat ~/enginehouse/inbox/punch-card-fragment.txt, and wc -l ~/enginehouse/inbox/punch-card-fragment.txt. | The handwritten note and the missing registration stamp seem unusual and may become important later. The punch-card fragment appears incomplete and may contain information that has not yet been explained. |
+| 2 | Hidden file: ~/.ledger-annex. Example entry: "12 June — 6 hrs computed by hand, uncompensated. — your diligent servant" | strace -e trace=openat,write ~/enginehouse/bin/card-reader revealed the hidden file path, and cat ~/.ledger-annex showed its contents. | The card-reader was secretly writing information to a hidden file while claiming everything was in order. This demonstrates why system-call traces are more trustworthy than a program's printed output because they show what the program actually asked the kernel to do. |
 | 3 |  |  |  |
 | 4 |  |  |  |
 
@@ -38,7 +38,9 @@ yet? Revise this section any week — nobody's grading you on being
 right early, only on citing your own notes later.*
 
 (write here)
+Week 1: I suspect the punch-card fragment will become important later because it was found in the inbox and did not have a registration stamp. The handwritten note on the pensions notice also seems significant, so I believe there may be a connection between the two items.
 
+Week 2: I suspect the card-reader is secretly recording unpaid work. The hidden ledger and repeated entries about uncompensated hours suggest there is something important happening behind the scenes that the program does not openly report.
 ---
 
 *Tip: if two weeks' findings seem to point the same direction, say so
