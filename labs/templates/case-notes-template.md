@@ -20,6 +20,10 @@ and never did.
 | 2 | Hidden file: ~/.ledger-annex. Example entry: "12 June — 6 hrs computed by hand, uncompensated. — your diligent servant" | strace -e trace=openat,write ~/enginehouse/bin/card-reader revealed the hidden file path, and cat ~/.ledger-annex showed its contents. | The card-reader was secretly writing information to a hidden file while claiming everything was in order. This demonstrates why system-call traces are more trustworthy than a program's printed output because they show what the program actually asked the kernel to do. |
 | 3 | A running process called loom-tender with PATRON=E.K. and a spool file headed "TABLE OF PRODUCTS -- computed by hand, entered fair, in ink". | I used pgrep, pstree, /proc/$tender/status, /proc/$tender/environ, and head ~/enginehouse/spool/loom-tender/tables.out. | The loom-tender process is still running even though the program that started it is gone. Someone appears to have set it up to keep working in the background. |
 | 4 | The slowdown was caused by amendment-314.sh, which started many burner processes and was scheduled to run every day at 15:14 | I used top, ps, cat~/enginehouse/machinery/amendment-314.sh, and crontab -1 | The daily slowdown was not caused by worn-out hardware. It was caused by a scheduled job that used most of the CPU and starved other processes. |
+| 5 | The Engine's Table IX and the fair copy did not match on the computed rows. The Engine's values were slightly higher than the fair copy's. | I used diff to compare the documents and checked the numbers against the working papers. | The differences appear to come from how the figures were calculated or recorded. The disagreement follows a pattern, so it does not look like a random mistake. |
+| 6 |  |  |  |
+| 7 |  |  |  |
+| 8 |  |  |  |
 
 Add more rows as the weeks go on. Keep entries short — a sentence or
 two per column is plenty, and a note that turns out to be nothing
@@ -45,6 +49,8 @@ Week 2: I suspect the card-reader is secretly recording unpaid work. The hidden 
 Week 3: I found a process called loom-tender with the patron name E.K.. THe process was still running even though its original parent was gone, and it was creating multiplication tables continuously. I think someone intentionally started it and left it running in the background, but I am not sure yet who E.K. is or why the process was left running.
 
 Week 4: I found that Amdendment 314 was scheduled to run every day at 15:14 and createe many burner processes that consumed CPU time. The slowdown followed a predictable schedule and disappeared when the processes stopped. I suspect the problem was created intentially by the amendment rather than being a hardware issue.
+
+Week 5: The measured values matched in both documents, but the computed values did not. When I checked the working papers, the fair copy matched the figures I calculated from the original numbers. My current suspicion is that the differences in the Engine's table were introduced during the computation process rather than from the measurments themselves.
 ---
 
 *Tip: if two weeks' findings seem to point the same direction, say so
