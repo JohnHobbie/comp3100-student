@@ -18,7 +18,7 @@ and never did.
 |---|---|---|---|
 | 1 | An Exhibition countdown notice, a Civic Pensions Board notice with a handwritten note, and an unstamped punch-card fragment with 12 rows. | I used cat ~/enginehouse/inbox/noticeboard.txt, cat ~/enginehouse/inbox/punch-card-fragment.txt, and wc -l ~/enginehouse/inbox/punch-card-fragment.txt. | The handwritten note and the missing registration stamp seem unusual and may become important later. The punch-card fragment appears incomplete and may contain information that has not yet been explained. |
 | 2 | Hidden file: ~/.ledger-annex. Example entry: "12 June — 6 hrs computed by hand, uncompensated. — your diligent servant" | strace -e trace=openat,write ~/enginehouse/bin/card-reader revealed the hidden file path, and cat ~/.ledger-annex showed its contents. | The card-reader was secretly writing information to a hidden file while claiming everything was in order. This demonstrates why system-call traces are more trustworthy than a program's printed output because they show what the program actually asked the kernel to do. |
-| 3 |  |  |  |
+| 3 | A running process called loom-tender with PATRON=E.K. and a spool file headed "TABLE OF PRODUCTS -- computed by hand, entered fair, in ink". | I used pgrep, pstree, /proc/$tender/status, /proc/$tender/environ, and head ~/enginehouse/spool/loom-tender/tables.out. | The loom-tender process is still running even though the program that started it is gone. Someone appears to have set it up to keep working in the background. |
 | 4 |  |  |  |
 
 Add more rows as the weeks go on. Keep entries short — a sentence or
