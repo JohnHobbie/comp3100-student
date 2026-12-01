@@ -21,7 +21,7 @@ and never did.
 | 3 | A running process called loom-tender with PATRON=E.K. and a spool file headed "TABLE OF PRODUCTS -- computed by hand, entered fair, in ink". | I used pgrep, pstree, /proc/$tender/status, /proc/$tender/environ, and head ~/enginehouse/spool/loom-tender/tables.out. | The loom-tender process is still running even though the program that started it is gone. Someone appears to have set it up to keep working in the background. |
 | 4 | The slowdown was caused by amendment-314.sh, which started many burner processes and was scheduled to run every day at 15:14 | I used top, ps, cat~/enginehouse/machinery/amendment-314.sh, and crontab -1 | The daily slowdown was not caused by worn-out hardware. It was caused by a scheduled job that used most of the CPU and starved other processes. |
 | 5 | The Engine's Table IX and the fair copy did not match on the computed rows. The Engine's values were slightly higher than the fair copy's. | I used diff to compare the documents and checked the numbers against the working papers. | The differences appear to come from how the figures were calculated or recorded. The disagreement follows a pattern, so it does not look like a random mistake. |
-| 6 |  |  |  |
+| 6 | Level 07 was still locked even though the account that took it was no longer active. The lock belonged to UID 1849. | I used ls -ln, stat, cat, and getent passwd 1849 | I think the lock was left behind by some process that ended without releasing it.The account was described as "Computing Room corps, pending archive transfer" and was not meant for normal logins. |
 | 7 |  |  |  |
 | 8 |  |  |  |
 
@@ -51,6 +51,8 @@ Week 3: I found a process called loom-tender with the patron name E.K.. THe proc
 Week 4: I found that Amdendment 314 was scheduled to run every day at 15:14 and createe many burner processes that consumed CPU time. The slowdown followed a predictable schedule and disappeared when the processes stopped. I suspect the problem was created intentially by the amendment rather than being a hardware issue.
 
 Week 5: The measured values matched in both documents, but the computed values did not. When I checked the working papers, the fair copy matched the figures I calculated from the original numbers. My current suspicion is that the differences in the Engine's table were introduced during the computation process rather than from the measurments themselves.
+
+Week 6: The earlier weeks pointed to problems with the Engine and its calculations, and this week I found a stale lock linked to UID 1849. The account was described as "Computing Room corps, pending archive transfer" and had no normal login shell. I suspect the lock was left behind by something that stopped running before it could clean up properly, but I don't know why it happened yet.
 ---
 
 *Tip: if two weeks' findings seem to point the same direction, say so
