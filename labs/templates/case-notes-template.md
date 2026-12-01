@@ -22,7 +22,7 @@ and never did.
 | 4 | The slowdown was caused by amendment-314.sh, which started many burner processes and was scheduled to run every day at 15:14 | I used top, ps, cat~/enginehouse/machinery/amendment-314.sh, and crontab -1 | The daily slowdown was not caused by worn-out hardware. It was caused by a scheduled job that used most of the CPU and starved other processes. |
 | 5 | The Engine's Table IX and the fair copy did not match on the computed rows. The Engine's values were slightly higher than the fair copy's. | I used diff to compare the documents and checked the numbers against the working papers. | The differences appear to come from how the figures were calculated or recorded. The disagreement follows a pattern, so it does not look like a random mistake. |
 | 6 | Level 07 was still locked even though the account that took it was no longer active. The lock belonged to UID 1849. | I used ls -ln, stat, cat, and getent passwd 1849 | I think the lock was left behind by some process that ended without releasing it.The account was described as "Computing Room corps, pending archive transfer" and was not meant for normal logins. |
-| 7 |  |  |  |
+| 7 | the Ring Line was deadlocked. Northgate, Waterside, Old Quarter, and Kiln row were all waiting on each other in a circle | I used gdb, info threads, and thread apply all bt to examine the running program and build a wait-for graph | I think the Ring Line stopped because each box was holding one lever whle waiting for another. The deadlock would not clear on its own and required a release order to break the cycle |
 | 8 |  |  |  |
 
 Add more rows as the weeks go on. Keep entries short — a sentence or
@@ -53,6 +53,8 @@ Week 4: I found that Amdendment 314 was scheduled to run every day at 15:14 and 
 Week 5: The measured values matched in both documents, but the computed values did not. When I checked the working papers, the fair copy matched the figures I calculated from the original numbers. My current suspicion is that the differences in the Engine's table were introduced during the computation process rather than from the measurments themselves.
 
 Week 6: The earlier weeks pointed to problems with the Engine and its calculations, and this week I found a stale lock linked to UID 1849. The account was described as "Computing Room corps, pending archive transfer" and had no normal login shell. I suspect the lock was left behind by something that stopped running before it could clean up properly, but I don't know why it happened yet.
+
+Week 7: The Ring Line failure was caused by a deadlock between the four signal boxes. the release order fixed the problem by making one of the boxes give up their lever, but I don't know why it was allowed to enter deadlock in the first place.
 ---
 
 *Tip: if two weeks' findings seem to point the same direction, say so
