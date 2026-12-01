@@ -23,7 +23,7 @@ and never did.
 | 5 | The Engine's Table IX and the fair copy did not match on the computed rows. The Engine's values were slightly higher than the fair copy's. | I used diff to compare the documents and checked the numbers against the working papers. | The differences appear to come from how the figures were calculated or recorded. The disagreement follows a pattern, so it does not look like a random mistake. |
 | 6 | Level 07 was still locked even though the account that took it was no longer active. The lock belonged to UID 1849. | I used ls -ln, stat, cat, and getent passwd 1849 | I think the lock was left behind by some process that ended without releasing it.The account was described as "Computing Room corps, pending archive transfer" and was not meant for normal logins. |
 | 7 | the Ring Line was deadlocked. Northgate, Waterside, Old Quarter, and Kiln row were all waiting on each other in a circle | I used gdb, info threads, and thread apply all bt to examine the running program and build a wait-for graph | I think the Ring Line stopped because each box was holding one lever whle waiting for another. The deadlock would not clear on its own and required a release order to break the cycle |
-| 8 |  |  |  |
+| 9 | The two lines store-siphon printed about itself. Every line x/s read from the leaked blocks, in order. Every comment in the source, and the mark they are signed with. | Used gdb to inspect the leaked memory blocks with x/s and read the source comments. | I think the leaked blocks contain a hidden message that was left in memory on purpose. The cap prevents the program from leaking memory forever, which helps keep memory usage under control even though the leak still exists. Next, I would want to find out where the pointers to those blocks are stored, and I would use gdb commands like bt or info locals to look for them. |
 
 Add more rows as the weeks go on. Keep entries short — a sentence or
 two per column is plenty, and a note that turns out to be nothing
@@ -55,6 +55,8 @@ Week 5: The measured values matched in both documents, but the computed values d
 Week 6: The earlier weeks pointed to problems with the Engine and its calculations, and this week I found a stale lock linked to UID 1849. The account was described as "Computing Room corps, pending archive transfer" and had no normal login shell. I suspect the lock was left behind by something that stopped running before it could clean up properly, but I don't know why it happened yet.
 
 Week 7: The Ring Line failure was caused by a deadlock between the four signal boxes. the release order fixed the problem by making one of the boxes give up their lever, but I don't know why it was allowed to enter deadlock in the first place.
+
+Week 9: Like a few times, I think this memory leak was left there on purpose because of the hidden message its leaked blocks contained. The cap makes me think that the programmer wanted the leak to stay small enough that it would not cause major problems while still being visible during investigation.
 ---
 
 *Tip: if two weeks' findings seem to point the same direction, say so
